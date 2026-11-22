@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Bell, Heart, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const highlights = [
   { icon: Bell, label: "Reminders On Time" },
@@ -26,15 +27,15 @@ export function Hero() {
             loved ones informed.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#how-it-works"
+            <Link
+              href="/register"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "h-12 rounded-full bg-teal-600 px-8 text-base hover:bg-teal-700"
               )}
             >
               Get Started
-            </a>
+            </Link>
             <a
               href="#features"
               className={cn(
@@ -50,7 +51,7 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="absolute -right-6 top-6 h-[85%] w-[85%] rounded-full bg-teal-100" />
           <Image
-            src="/hero.jpg"
+            src="/buri.png"
             alt="Smiling senior woman taking her medicine"
             width={600}
             height={700}

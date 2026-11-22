@@ -77,6 +77,11 @@ export function Navbar() {
                             </a>
                         ))}
                     </nav>
+
+
+                    <Link href="/login" className="py-3 text-sm font-medium text-slate-700">
+                        Log in
+                    </Link>
                     <a
                         href="#download"
                         onClick={() => setOpen(false)}
