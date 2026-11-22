@@ -44,9 +44,9 @@ export function Faq() {
         />
 
         <Accordion
-          type="single"
-          collapsible
-          defaultValue="item-0"
+
+
+          defaultValue={["item-1"]}
           className="mt-10 space-y-3"
         >
           {faqs.map((faq, index) => (
