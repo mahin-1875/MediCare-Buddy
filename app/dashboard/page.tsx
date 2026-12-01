@@ -1,32 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bell, ClipboardList, LogOut, Pill } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getSession, logout } from "@/lib/demo-auth";
-import type { Session } from "@/lib/demo-auth";
+import { logout } from "@/lib/demo-auth";
+import { useDemoData } from "@/lib/demo-data";
 
 const actions = [
-  { icon: Pill, title: "Add a medicine", text: "Add your medicines and doses." },
-  { icon: Bell, title: "Set reminders", text: "Choose when you want to be reminded." },
-  { icon: ClipboardList, title: "Dose log", text: "See your medicine history." },
+  {
+    href: "/dashboard/medicines",
+    icon: Pill,
+    title: "Add a medicine",
+    text: "Add your medicines and doses.",
+  },
+  {
+    href: "/dashboard/reminders",
+    icon: Bell,
+    title: "Set reminders",
+    text: "Choose when you want to be reminded.",
+  },
+  {
+    href: "/dashboard/log",
+    icon: ClipboardList,
+    title: "Dose log",
+    text: "See your medicine history.",
+  },
 ];
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [session, setSession] = useState<Session | null>(null);
-
-  useEffect(() => {
-    const current = getSession();
-    if (!current) {
-      router.replace("/login");
-      return;
-    }
-    setSession(current);
-  }, [router]);
+  const { session } = useDemoData();
 
   function handleLogout() {
     logout();
@@ -65,18 +71,17 @@ export default function DashboardPage() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {actions.map((action) => (
-            <Card key={action.title} className="border-teal-100 shadow-sm">
-              <CardContent className="flex flex-col items-center text-center">
-                <action.icon className="size-10 text-teal-600" />
-                <h2 className="mt-4 text-lg font-bold text-teal-900">
-                  {action.title}
-                </h2>
-                <p className="mt-2 text-sm text-slate-600">{action.text}</p>
-                <span className="mt-3 text-xs font-medium text-teal-700">
-                  Coming soon
-                </span>
-              </CardContent>
-            </Card>
+            <Link key={action.title} href={action.href} className="block">
+              <Card className="h-full border-teal-100 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <CardContent className="flex flex-col items-center text-center">
+                  <action.icon className="size-10 text-teal-600" />
+                  <h2 className="mt-4 text-lg font-bold text-teal-900">
+                    {action.title}
+                  </h2>
+                  <p className="mt-2 text-sm text-slate-600">{action.text}</p>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>
